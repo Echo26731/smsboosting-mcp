@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.enorayu/smsboosting",
+  "name": "io.github.Echo26731/smsboosting",
   "title": "SMSBoosting",
   "description": "A2P SMS MCP server: balance, delivery status, and single send with explicit confirmation.",
   "repository": {
