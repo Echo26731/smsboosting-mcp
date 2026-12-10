@@ -1,0 +1,38 @@
+{
+  "manifest_version": "0.3",
+  "name": "smsboosting-mcp",
+  "display_name": "SMSBoosting",
+  "version": "0.1.0",
+  "description": "A2P SMS MCP server: check balance, query delivery status, and send a single message with explicit confirmation.",
+  "author": {
+    "name": "enorayu",
+    "url": "https://github.com/enorayu"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "SMSBOOSTING_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API Key",
+      "description": "Your own SMSBoosting interface key (type API).",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18"
+    }
+  }
+}

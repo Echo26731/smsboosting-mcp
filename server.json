@@ -11,21 +11,12 @@
   "version": "0.1.0",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "@enorayu/smsboosting-mcp",
-      "version": "0.1.0",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/enorayu/smsboosting-mcp/releases/download/v0.1.0/smsboosting-mcp.mcpb",
+      "fileSha256": "8ef6d77982202dc1db0a7e321da9f96cd23a96af680598cae1cad85cd2ae83e8",
       "transport": {
         "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "description": "Your own SMSBoosting workspace interface key (type API).",
-          "isRequired": true,
-          "format": "string",
-          "isSecret": true,
-          "name": "SMSBOOSTING_API_KEY"
-        }
-      ]
+      }
     }
   ]
 }
