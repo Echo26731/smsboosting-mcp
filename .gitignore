@@ -1,4 +1,8 @@
 node_modules/
+mcp-publisher
+mcp-publisher.exe
+mcp-publisher.tar.gz
+*.tgz
 .env
 .env.*
 *.key

@@ -1,7 +1,7 @@
 {
-  "name": "smsboosting-mcp",
+  "name": "@enorayu/smsboosting-mcp",
   "version": "0.1.0",
-  "private": true,
+  "mcpName": "io.github.enorayu/smsboosting",
   "description": "MCP server for the SMSBoosting REST API. Each user supplies their own interface key. No prices or cost fields.",
   "type": "module",
   "main": "index.js",
