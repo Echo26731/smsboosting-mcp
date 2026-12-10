@@ -1,0 +1,189 @@
+openapi: 3.0.3
+info:
+  title: SMSBoosting REST API
+  version: '1.0.0'
+  description: |
+    Interface-key based A2P messaging API. All endpoints use POST with a JSON
+    body. Authentication is a workspace interface key (type API) passed as a
+    Bearer token in the Authorization header.
+
+    This specification describes only endpoints already implemented and
+    exercised in the existing Zapier integration. No prices, rate tables,
+    competitor comparisons or cost fields appear anywhere in this document.
+  contact:
+    name: SMSBoosting
+    url: https://smsboosting.com
+servers:
+  - url: https://login.smsboosting.com/sms-boot/sms/boosting/v1
+security:
+  - BearerAuth: []
+tags:
+  - name: Account
+  - name: Messaging
+paths:
+  /balance:
+    post:
+      tags: [Account]
+      summary: Query account balance
+      operationId: getBalance
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+      responses:
+        '200':
+          description: Jeecg envelope with balance result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /messages/simple:
+    post:
+      tags: [Messaging]
+      summary: Send one SMS
+      operationId: sendSms
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimpleSendRequest'
+      responses:
+        '200':
+          description: Jeecg envelope with send result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /messages:
+    post:
+      tags: [Messaging]
+      summary: Send a batch of personalized SMS
+      operationId: sendBulkSms
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BulkSendRequest'
+      responses:
+        '200':
+          description: Jeecg envelope with batch result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /status:
+    post:
+      tags: [Messaging]
+      summary: Look up delivery status by query IDs
+      operationId: checkStatus
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusRequest'
+      responses:
+        '200':
+          description: Jeecg envelope with status array
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /history:
+    post:
+      tags: [Messaging]
+      summary: Page through send history
+      operationId: getHistory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HistoryRequest'
+      responses:
+        '200':
+          description: Jeecg envelope with record list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Workspace interface key (type API). Never share a single key across users.
+  schemas:
+    Envelope:
+      type: object
+      description: |
+        Standard response envelope. When success is false, message and code
+        describe the failure and result must not be used.
+      properties:
+        success:
+          type: boolean
+        code:
+          type: integer
+        message:
+          type: string
+        result:
+          description: Endpoint-specific payload. Shape varies by endpoint.
+          nullable: true
+      required: [success]
+    SimpleSendRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        numbers:
+          type: string
+          description: Recipient in E.164 digits WITHOUT leading plus, e.g. 12025550123
+          example: '12025550123'
+        content:
+          type: string
+          description: Message text. Trial accounts may be restricted to a fixed platform message.
+        smstype:
+          type: string
+          description: Optional message type selector.
+      required: [numbers, content]
+    SmsItem:
+      type: object
+      additionalProperties: false
+      properties:
+        numbers:
+          type: string
+        content:
+          type: string
+        smstype:
+          type: string
+      required: [numbers, content]
+    BulkSendRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        smsarray:
+          type: array
+          items:
+            $ref: '#/components/schemas/SmsItem'
+      required: [smsarray]
+    StatusRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        ids:
+          type: string
+          description: Comma-separated query IDs returned by a send operation.
+      required: [ids]
+    HistoryRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        pageNo:
+          type: integer
+        limit:
+          type: integer
+      required: [pageNo, limit]

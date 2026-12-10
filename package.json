@@ -1,0 +1,21 @@
+{
+  "name": "smsboosting-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server for the SMSBoosting REST API. Each user supplies their own interface key. No prices or cost fields.",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "smsboosting-mcp": "./index.js"
+  },
+  "scripts": {
+    "test": "node test-mock.mjs",
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}
