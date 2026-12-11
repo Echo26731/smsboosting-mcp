@@ -21,7 +21,7 @@ There is deliberately no bulk-send tool in v1.
 
 ```bash
 npm install
-SMSBOOSTING_API_KEY=<your interface key> node index.js
+SMSBOOSTING_API_KEY=YOUR_INTERFACE_KEY node index.js
 ```
 
 The server speaks MCP over stdio. Add it to a client (Claude Desktop, Cursor,
