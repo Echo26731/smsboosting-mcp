@@ -7,6 +7,13 @@ stored in this repository.
 Commercial terms are handled person-to-person. This project contains no
 prices, rate tables, cost fields or competitor comparisons.
 
+## Directory listings
+
+- [Glama MCP server listing](https://glama.ai/mcp/servers/enorayu/smsboosting-mcp) — browse tools, quality score and online inspector.
+
+<a href="https://altern.ai/ai/smsboosting-mcp-server" target="_blank" rel="noopener"><img src="https://data.altern.ai/alternbadge.png" alt="Featured on Altern" width="200" height="43"></a>
+
+
 ## Tools
 
 | Tool | Access | What it does |
